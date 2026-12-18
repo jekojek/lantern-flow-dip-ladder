@@ -26,8 +26,8 @@ const LAMPORTS = 1e9;
 // Entry signal (window in slots; ~2.5 slots per second on Solana).
 const WINDOW = 90;
 const MIN_NET_SOL = 1.5;
-const MIN_BUYS = 15;
-const MIN_BUYERS = 12;
+const MIN_BUYS = 10;
+const MIN_BUYERS = 8;
 const MIN_PRICE_UP = 0.0;
 const MAX_PRICE_UP = 3.0;
 const NEAR_HIGH = 0.4;
@@ -37,8 +37,8 @@ const MAX_RESERVE_SOL = 85;
 const MIN_AGE_SLOTS = 10;
 
 // Sizing.
-const FIRST_TICKET_SOL = 0.5;
-const ADD_TICKET_SOL = 0.5;
+const FIRST_TICKET_SOL = 1;
+const ADD_TICKET_SOL = 1;
 const MAX_STAKE_SOL = 6;
 const MAX_MAIN_POSITIONS = 1;
 const MAX_EXPOSURE_SOL = 8.5;
@@ -242,7 +242,7 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
     const cost = Number(pos.cost_lamports) / LAMPORTS;
     if (value > h.peakValueSol) h.peakValueSol = value;
     // Partial banks: harvest a slice at each profit multiple, let the rest ride.
-    const bankAt = [1.35, 2.0, 3.5, 6.0];
+    const bankAt = [1.6, 2.5, 4.5, 8.0];
     if (!h.probe && cost > 0 && h.bankLevel < bankAt.length && value >= cost * bankAt[h.bankLevel]) {
       h.bankLevel += 1;
       const slice = pos.token_amount / 4n;
